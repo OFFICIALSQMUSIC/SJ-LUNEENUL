@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SQMUSIC | Games</title>
+  <meta name="description" content="SQMUSIC | Games — Lumen Swarm" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <div id="joystick-zone" class="hidden">
+      <div id="joystick-base"><div id="joystick-knob"></div></div>
+    </div>
+
+    <div id="action-buttons" class="hidden">
+      <button id="btn-shoot" class="action-btn">FIRE</button>
+      <button id="btn-ult" class="action-btn ult">ULT</button>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div id="top-bar">
+        <div class="stat"><span class="label">STAGE</span><span id="stage">1</span></div>
+        <div id="xp-bar-wrap"><div id="xp-bar"></div></div>
+        <div class="stat"><span class="label">TIME</span><span id="time">0:00</span></div>
+      </div>
+      <div id="sub-bar">
+        <div>Kills <span id="kills">0</span></div>
+        <div id="weapon-name">Pulse</div>
+        <div>◆ <span id="coins">0</span></div>
+      </div>
+      <div id="hp-bar-wrap"><div id="hp-bar"></div><span id="hp-text">100</span></div>
+      <div id="ult-bar-wrap"><div id="ult-bar"></div></div>
+      <div id="portal-hint" class="hidden">PORTAL READY — go to the glowing gate</div>
+      <button id="btn-pause" class="icon-btn">❚❚</button>
+    </div>
+
+    <!-- MENU -->
+    <div id="menu" class="screen">
+      <div class="logo">
+        <div class="brand">SQMUSIC | Games</div>
+        <h1>LUMEN</h1>
+        <h2>SWARM</h2>
+      </div>
+      <button id="btn-start" class="btn main">PLAY</button>
+      <div class="menu-row">
+        <button id="btn-wardrobe" class="btn">WARDROBE</button>
+        <button id="btn-shop" class="btn">SHOP</button>
+      </div>
+      <button id="btn-settings" class="btn">SETTINGS</button>
+      <div class="best">Best Stage <span id="best-stage">1</span> · ◆ <span id="menu-coins">0</span></div>
+    </div>
+
+    <!-- WEAPON SELECT (before run) -->
+    <div id="weapon-select" class="screen hidden">
+      <h2>CHOOSE WEAPON</h2>
+      <p class="sub">This is your starting loadout</p>
+      <div id="weapon-choices"></div>
+      <button id="btn-weapon-back" class="btn">BACK</button>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="settings" class="screen hidden">
+      <h2>SETTINGS</h2>
+      <div class="settings-list">
+        <div class="setting-row">
+          <span>Controls</span>
+          <select id="set-controls">
+            <option value="auto">Mouse / Touch</option>
+            <option value="joystick">Joystick</option>
+            <option value="keyboard">Keyboard WASD</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>Manual Fire + Ult</span>
+          <label class="switch"><input type="checkbox" id="set-manual" /><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <span>Sound</span>
+          <label class="switch"><input type="checkbox" id="set-sound" checked /><span class="slider"></span></label>
+        </div>
+      </div>
+      <button id="btn-settings-back" class="btn main">SAVE</button>
+    </div>
+
+    <!-- WARDROBE -->
+    <div id="wardrobe" class="screen hidden">
+      <h2>WARDROBE</h2>
+      <p class="sub">Tap a skin to equip</p>
+      <div id="skin-grid"></div>
+      <p id="wardrobe-msg" class="msg"></p>
+      <button id="btn-wardrobe-back" class="btn main">BACK</button>
+    </div>
+
+    <!-- SHOP -->
+    <div id="shop" class="screen hidden">
+      <h2>SHOP</h2>
+      <p class="sub">Balance: ◆ <span id="shop-coins">0</span></p>
+      <div id="shop-list"></div>
+      <p id="shop-msg" class="msg"></p>
+      <button id="btn-shop-back" class="btn main">BACK</button>
+    </div>
+
+    <!-- LEVEL UP -->
+    <div id="levelup" class="screen hidden">
+      <h2>LEVEL UP</h2>
+      <div id="upgrade-choices"></div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="pause" class="screen hidden">
+      <h2>PAUSED</h2>
+      <button id="btn-resume" class="btn main">RESUME</button>
+      <button id="btn-quit" class="btn">QUIT</button>
+    </div>
+
+    <!-- STAGE CLEAR -->
+    <div id="stageclear" class="screen hidden">
+      <h2>STAGE CLEAR</h2>
+      <p class="sub">Portal opened</p>
+      <div class="go-stats">
+        <div>Stage <span id="sc-stage">1</span></div>
+        <div>Kills <span id="sc-kills">0</span></div>
+      </div>
+      <button id="btn-next" class="btn main">ENTER PORTAL</button>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="gameover" class="screen hidden">
+      <h2>DOWN</h2>
+      <div class="go-stats">
+        <div>Stage <span id="go-stage">1</span></div>
+        <div>Kills <span id="go-kills">0</span></div>
+        <div>◆ Earned <span id="go-coins">0</span></div>
+      </div>
+      <button id="btn-again" class="btn main">AGAIN</button>
+      <button id="btn-menu" class="btn">MENU</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
